@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="332" viewBox="0 0 1120 332" role="img" aria-labelledby="title">
+  <title id="title">LinearBits — Learn it. Land it. Run it.</title>
+  <defs>
+    <clipPath id="frame"><rect width="1120" height="332" rx="24"/></clipPath>
+    <linearGradient id="sky" x2="1" y2=".35">
+      <stop stop-color="#081624"/><stop offset=".5" stop-color="#0d2237"/><stop offset="1" stop-color="#1b4059"/>
+    </linearGradient>
+    <radialGradient id="dusk" cy=".87" r=".5">
+      <stop stop-color="#ff9c6b" stop-opacity=".52"/><stop offset="1" stop-color="#ff9c6b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glow" x2="0" y2="1">
+      <stop stop-color="#fc9652"/><stop offset=".44" stop-color="#ffe6a6"/><stop offset="1" stop-color="#ffb858"/>
+    </linearGradient>
+    <pattern id="lights" width="22" height="26" patternUnits="userSpaceOnUse">
+      <path d="M6 6v11" stroke="#ffda98" opacity=".45" stroke-width="7"/>
+    </pattern>
+    <pattern id="awning" width="40" height="48" patternUnits="userSpaceOnUse" x="708" y="130">
+      <path d="M0 0h20v20a10 10 0 0 1-20 0Z" fill="#f57c55"/>
+      <path d="M20 0h20v20a10 10 0 0 1-20 0Z" fill="#ffe2ae"/>
+    </pattern>
+    <g id="star" fill="#fff1c9"><path d="M0-7 1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z"/></g>
+    <g id="books">
+      <path d="M0 0v-21h7V0m1 0v-27h7V0m28 0v-24h8V0" fill="#0d5660"/>
+      <path d="M16 0v-20h6V0m6 0-6-23 6-1 6 23ZM52 0v-29h6V0" fill="#b3483d"/>
+      <path d="M36 0v-16h6V0m23 0v-20h6V0m1 0v-24h6V0" fill="#2e4352"/>
+      <path d="M59 0v-19h5V0" fill="#e4724b"/>
+      <path d="M9-22h5m-5 3h5m32 3h3m5-9h3m9 20h4" stroke="#ffa959" stroke-width="2"/>
+    </g>
+    <g id="display">
+      <rect width="94" height="98" fill="#102d39" rx="3"/>
+      <rect x="6" y="5" width="82" height="86" fill="url(#glow)"/>
+      <path d="M47 5v86M6 47h82" stroke="#723f30" stroke-width="4"/>
+      <use xlink:href="#books" x="8" y="45"/>
+      <use xlink:href="#books" transform="translate(86 91) scale(-1 1)"/>
+      <path d="m22 5-16 32v18L31 5m48 0L36 91h12L88 11V5" fill="#fff" opacity=".14"/>
+      <path d="M-3 97H97" stroke="#81d4be" stroke-width="5"/>
+    </g>
+    <g id="tree">
+      <path d="M0 0v-44" stroke="#102335" stroke-width="8"/>
+      <path d="M-1-20C-55-21-20-111 0-111S54-22-1-20" fill="#0d4851"/>
+      <path d="M0-111C-17-111-47-41-12-25Q-27-48 0-111" fill="#2e8478"/>
+      <path d="M2-82v62M2-41l13-15M2-53l-10-12" fill="none" stroke="#102b3a" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="url(#sky)" d="M0 0h1120v332H0z"/>
+    <path fill="url(#dusk)" d="M520 0h680v300H520z"/>
+    <path d="M1036 30a25 25 0 1 0 24 38 28 28 0 0 1-24-38" fill="#ffe9ae"/>
+    <use xlink:href="#star" x="597" y="111"/><use xlink:href="#star" x="703" y="47"/>
+    <use xlink:href="#star" x="935" y="37"/><use xlink:href="#star" x="1087" y="94"/>
+    <path d="M533 68h1m71-25h1m43 94h1m58-43h1m39-60h1m42 17h1m181 15h1m23 39h1m79-71h1m-450 36h1" stroke="#a2ddde" stroke-width="3" stroke-linecap="round"/>
+    <path d="M546 282v-53h36v-52h48v24h38v-91h64v165h246V139h42v-19h43v64h39v-31h32v131z" fill="#193548"/>
+    <path d="M587 189h34v84h-34zm97-69h30v104h-30zm345 9h25v120h-25zm47 63h18v74h-18z" fill="url(#lights)" opacity=".6"/>
+    <path d="M512 294h630v50H466Z" fill="#0b1e30"/>
+    <path d="M542 294h565m-484 17h76m30 9h79m188-10h81" stroke="#386274" stroke-width="3" stroke-linecap="round"/>
+    <use xlink:href="#tree" x="657" y="294"/><use xlink:href="#tree" x="1057" y="294"/>
+    <path d="M708 90h300v202H708Z" fill="#12505a" stroke="#0c2739" stroke-width="6"/>
+    <path d="M718 100h280v28H718zm0 58v120h280V158" fill="#238579"/>
+    <path d="M697 84h322v9H697zM690 76h336v8H690z" fill="#54b9a5"/>
+    <path d="M697 86h322m-315 11h308" stroke="#0d3543" stroke-width="4"/>
+    <path d="M728 111h61m138 0h61" stroke="#f8c27f" stroke-width="2"/>
+    <text x="858" y="121" text-anchor="middle" fill="#fff4c8" font-family="Georgia,serif" font-size="25" font-weight="bold" letter-spacing="5">BOOKS</text>
+    <g transform="translate(0 -8)">
+    <circle cx="858" cy="65" r="38" fill="#103842" stroke="#66cbad" stroke-width="5"/>
+    <path d="M858 56q-9-9-24-7v29q15-2 24 7 9-9 24-7V49q-15-2-24 7Z" fill="#ffde95"/>
+    <path d="M858 56v29m-18-28 11 3m-11 5 11 3m14-8 11-3m-11 11 11-3" stroke="#9f6436" stroke-width="2"/>
+    </g>
+    <use xlink:href="#display" x="726" y="168"/><use xlink:href="#display" x="896" y="168"/>
+    <path d="M826 291v-96a32 32 0 0 1 64 0v96Z" fill="#102f39"/>
+    <path d="M833 280v-85a25 25 0 0 1 50 0v85Z" fill="#b95c40"/>
+    <path d="M839 194a19 19 0 0 1 38 0Zm0 5h38v52h-38z" fill="url(#glow)"/>
+    <path d="M839 227h38m-19-28v52" stroke="#a4563b" stroke-width="3"/>
+    <path d="M839 259h38v15h-38z" fill="#873e32"/>
+    <circle cx="878" cy="244" r="3.5" fill="#ffe695"/>
+    <path d="M698 286h320v9H698z" fill="#428879"/>
+    <path d="M817 288h82m-91 8h100" stroke="#f5bf88" stroke-width="7"/>
+    <path d="M708 130h300l10 20v12H698v-12Z" fill="#0a2738" opacity=".5"/>
+    <rect x="708" y="130" width="300" height="31" fill="url(#awning)"/>
+    <path d="M708 149h300" stroke="#8e4e43" opacity=".4" stroke-width="3"/>
+    <path d="M978 298l9-47h34l9 47m-9-47-9 47" stroke="#e09a63" stroke-width="6" fill="none"/>
+    <path d="M989 254h29l-7 35h-29z" fill="#0c2934"/>
+    <path d="m994 267-6 4 5 4m12-8 5 4-7 4m-1-13-6 17" fill="none" stroke="#99f3d8" stroke-width="2"/>
+    <g transform="translate(60 90)">
+      <rect width="82" height="82" rx="18" fill="#0b302f" stroke="#40726e" stroke-width="2"/>
+      <path d="M12 70 70 12" stroke="#e5fff9" stroke-width="8" stroke-linecap="round"/>
+      <rect x="13" y="54" width="15" height="15" rx="2" fill="#4fd3c4"/>
+      <rect x="33.5" y="33.5" width="15" height="15" rx="2" fill="#3ad07f"/>
+      <rect x="54" y="13" width="15" height="15" rx="2" fill="#4fd3c4"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+      <text x="161" y="162" font-size="86" letter-spacing="-4" fill="#f5fbff">LinearBits</text>
+      <text x="60" y="235" font-size="40" letter-spacing="-1.4" fill="#62e1d1">Learn it.<tspan dx="13" fill="#ffc28d">Land it.</tspan><tspan dx="13" fill="#94eab8">Run it.</tspan></text>
+    </g>
+  </g>
+</svg>
