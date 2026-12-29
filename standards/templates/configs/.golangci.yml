@@ -1,0 +1,65 @@
+# Target LinearBits golangci-lint v2 baseline (adapted from linear-bits + linear-erp).
+# Replace <module-path> with the repository's Go module path.
+version: "2"
+run:
+  timeout: 5m
+  modules-download-mode: readonly
+linters:
+  enable:
+    - bodyclose
+    - depguard
+    - errcheck
+    - errorlint
+    - gosec
+    - govet
+    - ineffassign
+    - misspell
+    - nilerr
+    - noctx
+    - rowserrcheck
+    - sqlclosecheck
+    - staticcheck # includes gosimple (S*) since golangci-lint v2
+    - unconvert
+    - unused
+  settings:
+    gosec:
+      excludes:
+        - G104 # covered by errcheck
+        - G115 # integer overflow conversions audited per call site
+    staticcheck:
+      checks: ["all", "-ST*", "-QF*"]
+    depguard:
+      rules:
+        no-stdlib-log:
+          files:
+            - "$all"
+            - "!$test"
+            - "!**/cmd/**"
+          deny:
+            - pkg: log
+              desc: use log/slog with github.com/LinearBits/linear-bits/shared/logging
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      - path: _test\.go
+        linters:
+          - bodyclose
+          - gosec
+          - noctx
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+formatters:
+  enable:
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - <module-path>
+  exclusions:
+    generated: lax
