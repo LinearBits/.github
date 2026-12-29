@@ -68,7 +68,8 @@ Chrome MV3 browser extensions (`linear-browser-extension`). For React UI specifi
 - Keep MV3 extension bundles self-contained with minimal host permissions. Content scripts treat
   all page DOM content and external text as **untrusted data**.
 - Never copy `@linearbits/recording-tools` or `job-companion` code across repositories — consume
-  from the single canonical package (drift tracked in [DRIFT-REGISTRY.md](../DRIFT-REGISTRY.md)).
+  each from its single canonical owner (`linear-bits/packages/recording-tools` and
+  `linear-job/browser/extensions/job-companion`).
 - For Cloudflare Workers (`wrangler.toml`), keep bindings typed, avoid global mutable request
   state, propagate `X-Request-ID`, and return bounded responses with explicit `Cache-Control` /
   `Cross-Origin-Resource-Policy` headers where serving assets.
