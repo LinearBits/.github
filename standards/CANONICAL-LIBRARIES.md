@@ -94,12 +94,44 @@ maintainer approval **before** editing manifests.
 | Edge workers | Cloudflare Workers (`wrangler.toml`) | Mixing serverless providers without approval |
 | Production deploy | `../linear-private/linear-bits/scripts/ship.sh` (`make ship-image` / `make ship-prod`) | Ad-hoc dashboard deploys or alternate scripts |
 
-## 8. New-Dependency Approval Checklist
+## 8. Approved Target Additions (Strict Commercial-Safe Licensing)
+
+> **License policy (2026-12-29):** New dependencies **MUST** use **MIT** or **Apache-2.0** so
+> LinearBits can sell commercial products without copyleft or source-available restrictions. Any
+> other SPDX license (including `MPL-2.0`, `BSD-3-Clause`, `OpenLDAP`, `GPL`, `AGPL`, `LGPL`,
+> `BSL`, `SSPL`, or `RSAL`) requires explicit maintainer waiver **before** installation.
+
+### Approved MIT / Apache-2.0 targets
+
+| Concern | Target Library | SPDX License | Scope | Avoid / Do NOT Introduce |
+| --- | --- | --- | --- | --- |
+| Rich-text / block editor | **Tiptap / ProseMirror** (styled as block-editor UX) | `MIT` | `linear-bits` (`draft-editor`, `block-editor`, Admin `lesson-editor`) | `draft-js` (archived), `@editorjs/*`, BlockNote (`MPL-2.0` core / `GPL-3.0` XL) |
+| IdeaBoard freehand / hit-test / sketch | **`perfect-freehand` + `rbush` + `roughjs`** (keeping custom IdeaBoard model) | `MIT` | `linear-bits` (`interview/board`, `recording-tools`) | `tldraw` (commercial watermark license) |
+| PDF generation (Unicode / Arabic RTL / PDF/A-3) | **Typst** | `Apache-2.0` | `linear-job`, `linear-erp` | Hand-rolled ASCII/PDF byte writers, wkhtmltopdf |
+| Browser extension framework | **WXT** | `MIT` | `linear-job/browser`, `linear-browser-extension` | Custom regex bundlers, Plasmo forks |
+| Embedded OLAP / reporting | **DuckDB** | `MIT` | `linear-erp` (and optional analytics) | Heavy JVM/cluster OLAP until needed |
+| Node Postgres job queue | **`timgit/pg-boss`** | `MIT` | `linear-video` | JSON-file `ps`-polling queues |
+| E2E / browser testing | **`@playwright/test`** | `Apache-2.0` | `linear-bits/web`, extensions | Hand-rolled CDP pipe/WS test clients |
+| In-browser JS sandbox | **`quickjs-emscripten`** | `MIT` | `linear-bits/web` (`jsWorkerRunner.ts`) | `AsyncFunction` denylist (`'unsafe-eval'`) |
+
+### Requested items held pending non-MIT/Apache-2.0 license waiver
+
+| Candidate | Verified SPDX License | Why Held | Pure MIT / Apache-2.0 Alternative |
+| --- | --- | --- | --- |
+| **River (`riverqueue/river`)** | `MPL-2.0` (file-level weak copyleft; `riverui` also `MPL-2.0`) | Not `MIT` / `Apache-2.0` | `vgarvardt/gue` (`MIT`), `ThreeDotsLabs/watermill` + `watermill-sql` (`MIT`), `dbos-inc/dbos-transact-golang` (`MIT`) |
+| **Valkey (`valkey-io/valkey`)** | `BSD-3-Clause` (permissive, non-copyleft) | Not literally `MIT` / `Apache-2.0` (commercial resale is allowed) | No direct `MIT`/`Apache-2.0` RESP drop-in with Valkey's maturity; waiver recommended |
+| **Meilisearch Community** | `MIT AND OpenLDAP` (LMDB crate `heed` uses permissive OpenLDAP; **EE is `BUSL-1.1`**) | Not purely `MIT`/`Apache-2.0`; exclude Enterprise Edition strictly | PG native `tsvector`/`pg_trgm` or **Orama** (`Apache-2.0`) / **MiniSearch** (`MIT`) |
+| **`@axe-core/playwright`** | `MPL-2.0` | Not `MIT` / `Apache-2.0` | Keep manual/custom WCAG assertions until waived |
+| **`xuri/excelize/v2`** | `BSD-3-Clause` (permissive, non-copyleft) | Not literally `MIT` / `Apache-2.0` | `exceljs` (`MIT`) on Node/web; waiver recommended for Go |
+| **`pgvector`** | `PostgreSQL` license (MIT/BSD-equivalent, already bundled in PG18) | Already enabled in `base/001_extensions_and_ledger.sql` | — |
+
+## 9. New-Dependency Approval Checklist
 
 Before asking the maintainer to add a dependency:
 
 1. Confirm stdlib and existing workspace packages cannot solve it cleanly in ≤50 lines.
-2. Check license compatibility against the repo's `LICENSE-MAP.md`.
+2. Verify SPDX license is `MIT` or `Apache-2.0` (or obtain explicit waiver) and check against the
+   repo's `LICENSE-MAP.md`.
 3. Check bundle / binary / cold-start impact (especially `linear-mcp` = zero deps, web entry chunk,
    and `ml` runtime images without heavy ML extras).
 4. Verify maintenance health, security advisories, and exact version pinning.
