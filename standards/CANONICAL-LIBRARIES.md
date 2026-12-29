@@ -118,7 +118,7 @@ maintainer approval **before** editing manifests.
 
 | Candidate | Verified SPDX License | Why Held | Pure MIT / Apache-2.0 Alternative |
 | --- | --- | --- | --- |
-| **River (`riverqueue/river`)** | `MPL-2.0` (file-level weak copyleft; `riverui` also `MPL-2.0`) | Not `MIT` / `Apache-2.0` | `vgarvardt/gue` (`MIT`), `ThreeDotsLabs/watermill` + `watermill-sql` (`MIT`), `dbos-inc/dbos-transact-golang` (`MIT`) |
+| **River (`riverqueue/river`)** | `MPL-2.0` (file-level weak copyleft; `riverui` also `MPL-2.0`) | Not `MIT` / `Apache-2.0` | **`dbos-inc/dbos-transact-golang` `v1.11.0`** (`MIT`, `pgx/v5 v5.13.0`, zero `lib/pq`/`zap`; note `gue/v6` pulls `lib/pq`+`zap`, `watermill-sql/v4` pulls `lib/pq`+`go-sql-driver/mysql`) |
 | **Valkey (`valkey-io/valkey`)** | `BSD-3-Clause` (permissive, non-copyleft) | Not literally `MIT` / `Apache-2.0` (commercial resale is allowed) | No direct `MIT`/`Apache-2.0` RESP drop-in with Valkey's maturity; waiver recommended |
 | **Meilisearch Community** | `MIT AND OpenLDAP` (LMDB crate `heed` uses permissive OpenLDAP; **EE is `BUSL-1.1`**) | Not purely `MIT`/`Apache-2.0`; exclude Enterprise Edition strictly | PG native `tsvector`/`pg_trgm` or **Orama** (`Apache-2.0`) / **MiniSearch** (`MIT`) |
 | **`@axe-core/playwright`** | `MPL-2.0` | Not `MIT` / `Apache-2.0` | Keep manual/custom WCAG assertions until waived |
