@@ -17,6 +17,10 @@ Chrome MV3 browser extensions (`linear-browser-extension`). For React UI specifi
 - **No wildcard barrel re-exports** (`export * from ...`); keep exports explicit.
 - Keep `packages/sdk` and public package exports additive; run API surface checks
   (`check:linearbits-sdk-api` where applicable) before handoff.
+- Workspace packages keep `"sideEffects"` accurate (`false` or `["**/*.css"]`), use named exports
+  (default exports only where a framework requires them), keep shared dependency versions aligned
+  (`check:workspace-deps`), and run `gen:exports` after changing public modules in
+  `@linearbits/design`.
 
 ## 2. Lint & Format Target
 

@@ -19,8 +19,13 @@ and web studio UIs (including `linear-video/creatives`). Inherits all rules from
 ## 2. Design System, Styling & Icons
 
 - Reuse `@linearbits/design`, Radix UI primitives, Tailwind CSS v4 tokens, `class-variance-authority`,
-  `clsx`, and `tailwind-merge`. Never invent parallel button/dialog/empty-state/error primitives
-  or introduce MUI/Chakra/Ant/runtime CSS-in-JS.
+  `clsx`, and `tailwind-merge`. Never invent parallel button/dialog/empty-state/error primitives,
+  create a `components/ui` folder, or introduce MUI/Chakra/Ant/runtime CSS-in-JS.
+- Reuse shared helpers in `src/lib/utils/` (`plural`/`countLabel`, `isRecord`, `clamp`,
+  `escapeHtml`/`escapeHtmlAttribute`, `escapeRegExp`, `shuffle`) instead of local copies
+  (`sharedHelpers.lint.test.ts`).
+- Route browser storage strictly through `safeLocal` / `safeSession`
+  (`@/lib/persistence/safeStorage`; raw sites frozen by `rawStorage.lint.test.ts`).
 - Import icons from `lucide-react` following the `linearbits/lucide-icon-imports` rule.
 - Support keyboard navigation, semantic HTML, visible focus states, explicit `tabIndex`
   (`require-explicit-tabindex`), ARIA labels on icon-only buttons, and sufficient color contrast.
@@ -44,8 +49,9 @@ Aligns with `linear-bits/.agents/skills/forms/SKILL.md`:
   `@linearbits/shared/api` Zod v4 response schemas. Do **not** add raw `fetch(...)` calls
   (`check-raw-fetch.mjs`).
 - Manage server/async cache state with **`@tanstack/react-query`** (queries, mutations,
-  invalidation, abort signals). Never write manual `useEffect` fetch-into-`useState` caches or
-  module-level mutable server caches (`check-server-state.mjs`).
+  invalidation, abort signals). Prefix every account-scoped query key via `useAccountQuery` /
+  account-identity helpers (`src/platform/api/query/`). Never write manual `useEffect`
+  fetch-into-`useState` caches or module-level mutable server caches (`check-server-state.mjs`).
 - Use **`zustand`** only for genuine client-only UI state (layout, selection, drafts) — never
   duplicate server responses in Zustand.
 - Keep components declarative and derive values during render instead of syncing state inside
@@ -55,9 +61,12 @@ Aligns with `linear-bits/.agents/skills/forms/SKILL.md`:
 
 ## 5. Errors, Logging & Telemetry
 
-- No debug `console.log` in production code. Use `reportError`
-  (`web/src/lib/observability/reportError.ts`, lazy `@sentry/react`) for unexpected failures and
-  user-friendly error copy (`learnErrors.ts`, `StatePanels` / `ErrorDisplay`) in the UI.
+- No debug `console.log` in production code. Use `ErrorBoundary` from
+  `@linearbits/design/ui/ErrorBoundary` with `reportCrash` (`src/lib/telemetry/crashReporter.ts`)
+  and `reportError` (`web/src/lib/observability/reportError.ts`, lazy `@sentry/react`) for
+  unexpected failures, plus `learnErrors.ts` / `StatePanels` / `ErrorDisplay` for UI copy.
+- Never add `@ts-nocheck`; keep `eslint-disable` comments and empty `catch {}` blocks strictly
+  shrinking (`check-type-escapes.mjs` / `typeEscapesRatchet.json`).
 - Product analytics route strictly through `web/src/lib/analytics/track.ts` following
   `telemetry-standards`:
   - Naming: `[object]_[verb]` in `snake_case` using approved verbs (`opened`, `clicked`,

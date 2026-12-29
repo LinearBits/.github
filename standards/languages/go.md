@@ -19,7 +19,13 @@ service or module. See [CANONICAL-LIBRARIES.md](../CANONICAL-LIBRARIES.md) and
 - Add new features as extension modules via `app.RegisterModule` (`internal/app/module.go`) instead
   of editing `service.go` (see [ARCHITECTURE-AND-EXTENSIBILITY.md](../ARCHITECTURE-AND-EXTENSIBILITY.md)).
 - Keep sibling-suite compilation isolated behind build tags (`erp_embedded`, `jobs_embedded`,
-  `ext_study_journal`).
+  `ext_study_journal`; OSS profile builds with `-tags "no_erp ext_study_journal no_jobs"`).
+- Prefer constructor dependency injection over `Set*` mutators, avoid `db == nil` fallbacks and
+  package-level mutable state, avoid `map[string]any` responses, and load `config.Load*()` once at
+  boot in `internal/app` (never inside `internal/domains`).
+- Domains owning user data **MUST** register a `privacy.Plan` in `privacy_plan.go`.
+- Use `shared/safe/` helpers for panic-safe goroutines and keep TS wire types synced via
+  `cmd/gen-api-types --check`.
 
 ## 2. HTTP Routes & Outbound Calls
 
@@ -79,7 +85,8 @@ service or module. See [CANONICAL-LIBRARIES.md](../CANONICAL-LIBRARIES.md) and
   `nilerr`, `noctx`, `rowserrcheck`, `sqlclosecheck`, `staticcheck`, `unconvert`, `unused`.
 - Target formatter: `goimports` with `local-prefixes` set to the module path (standardizing away
   from `gofmt`-only; see [DRIFT-REGISTRY.md](../DRIFT-REGISTRY.md)).
-- Keep files focused; never grow `package_size_ratchet_test.go` baselines.
+- Keep files and packages focused; never grow `package_size_ratchet_test.go` baselines (caps: **60**
+  production files and **100** `Handler` methods per package under `internal/`).
 - Add concise doc comments on all exported symbols; keep internal comments focused on *why*.
 
 ## 7. Testing & Architecture Gates

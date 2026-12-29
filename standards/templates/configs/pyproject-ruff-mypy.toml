@@ -1,5 +1,6 @@
 # Target LinearBits Ruff + mypy + pytest baseline (Python 3.12 via uv).
-# Copy these tool tables into a repo's pyproject.toml and adjust src/package names.
+# Snippet for `[tool.*]` tables in a repo's `pyproject.toml` (not standalone `ruff.toml`).
+# Adjust src/package names when copying into `pyproject.toml`.
 
 [tool.ruff]
 line-length = 100

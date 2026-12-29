@@ -25,7 +25,8 @@ const BOUNDARY_RULES = [
   // Example: { name: 'modules-no-shell', match: /^src\/modules\//, denyImport: /^(\.\.\/)+shell\// },
 ];
 
-const IMPORT_RE = /(?:import|export)\s+(?:[^'"]*?\s+from\s+)?['"]([^'"]+)['"]|import\(['"]([^'"]+)['"]\)/g;
+const IMPORT_RE =
+  /(?:import|export)\s+(?:[^'"]*?\s+from\s+)?['"]([^'"]+)['"]|import\(['"]([^'"]+)['"]\)/g;
 
 function walk(dir, out = []) {
   if (!fs.existsSync(dir)) return out;

@@ -9,11 +9,15 @@ Starter configs live in [templates/configs/](templates/configs/).
 ## Phase 0 — Standards & Agent Wiring (Complete)
 
 - Canonical standards in `LinearBits/.github/standards/` (`INDEX.md`, `LLM-PLAYBOOK.md`,
-  architecture, style, logging/errors, canonical libraries, 8 language/platform guides, drift
-  registry).
-- Templates for `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`, refactor contract, configs, and reusable
-  AI skill pack (`templates/skills/`).
-- Thin `AGENTS.md` pointers wired into all active LinearBits repositories.
+  `AI-TOOL-MATRIX.md`, architecture, style, logging/errors, canonical libraries, 8
+  language/platform guides, drift registry).
+- Templates for `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` / `.github/copilot-instructions.md` /
+  `.cursor/rules/linearbits-standards.mdc`, refactor contract, starter configs, and reusable AI
+  skill pack (`templates/skills/`).
+- Automated checker and sync tool: `scripts/check-standards.mjs` and
+  `scripts/sync-llm-wiring.mjs`.
+- Thin universal LLM entrypoints wired across all 12 active LinearBits repositories (plus global
+  machine-level pointers/skills where applicable).
 
 ## Phase 1 — Hygiene & Version Alignment (Low Risk, 1 PR per repo)
 

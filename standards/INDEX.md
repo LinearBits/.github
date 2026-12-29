@@ -36,7 +36,7 @@ and temporary git worktrees.
 | Adding logging, errors, metrics, or analytics | [LOGGING-ERRORS-AND-OBSERVABILITY.md](LOGGING-ERRORS-AND-OBSERVABILITY.md) |
 | Checking approved libraries or tools | [CANONICAL-LIBRARIES.md](CANONICAL-LIBRARIES.md) |
 | Planning lint/CI convergence or fixing legacy debt | [ENFORCEMENT-ROADMAP.md](ENFORCEMENT-ROADMAP.md) → [DRIFT-REGISTRY.md](DRIFT-REGISTRY.md) |
-| Onboarding a repo or AI tool | [templates/AGENTS.stub.md](templates/AGENTS.stub.md) and [templates/skills/](templates/skills/) |
+| Onboarding a repo or AI tool | [AI-TOOL-MATRIX.md](AI-TOOL-MATRIX.md) → [templates/AGENTS.stub.md](templates/AGENTS.stub.md) and [templates/skills/](templates/skills/) |
 
 ## Document Map
 
@@ -49,6 +49,7 @@ and temporary git worktrees.
 - [CANONICAL-LIBRARIES.md](CANONICAL-LIBRARIES.md) — locked stack and approved libraries per concern across every language, plus "ask before adding" rules.
 - [ENFORCEMENT-ROADMAP.md](ENFORCEMENT-ROADMAP.md) — phased automation roadmap from docs to linters, formatters, arch tests, and CI gates.
 - [DRIFT-REGISTRY.md](DRIFT-REGISTRY.md) — baseline audit of known cross-repo inconsistencies and duplications (prioritized follow-up backlog).
+- [AI-TOOL-MATRIX.md](AI-TOOL-MATRIX.md) — which files each LLM (Antigravity, Claude Code, Codex, Gemini CLI, Copilot, Cursor) auto-loads across all 12 repos.
 
 ### Language & platform guides
 
@@ -63,10 +64,11 @@ and temporary git worktrees.
 
 ### Templates & reusable AI pack
 
-- [templates/AGENTS.stub.md](templates/AGENTS.stub.md), [templates/CLAUDE.stub.md](templates/CLAUDE.stub.md), [templates/GEMINI.stub.md](templates/GEMINI.stub.md)
+- [templates/AGENTS.stub.md](templates/AGENTS.stub.md), [templates/CLAUDE.stub.md](templates/CLAUDE.stub.md), [templates/GEMINI.stub.md](templates/GEMINI.stub.md), [templates/copilot-instructions.stub.md](templates/copilot-instructions.stub.md), [templates/cursor-rule.stub.mdc](templates/cursor-rule.stub.mdc)
 - [templates/REFACTOR-CONTRACT.md](templates/REFACTOR-CONTRACT.md)
 - [templates/configs/](templates/configs/) — starter `.editorconfig`, `.golangci.yml`, `oxlint.config.mjs`, `.oxfmtrc.jsonc`, `pyproject-ruff-mypy.toml`, and `check-arch.mjs`.
 - [templates/skills/](templates/skills/) — drop-in AI skill modules (`linearbits-standards`, `refactor-contract`, `backend-plugin-module`, `logging-and-errors`).
+- [scripts/check-standards.mjs](scripts/check-standards.mjs) and [scripts/sync-llm-wiring.mjs](scripts/sync-llm-wiring.mjs) — link/template validator and idempotent LLM pointer sync tool.
 
 ## Updating These Standards
 
