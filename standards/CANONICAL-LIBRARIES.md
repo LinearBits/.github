@@ -96,34 +96,47 @@ maintainer approval **before** editing manifests.
 
 ## 8. Approved Target Additions (Strict Commercial-Safe Licensing)
 
-> **License policy (2026-12-29):** New dependencies **MUST** use **MIT** or **Apache-2.0** so
-> LinearBits can sell commercial products without copyleft or source-available restrictions. Any
-> other SPDX license (including `MPL-2.0`, `BSD-3-Clause`, `OpenLDAP`, `GPL`, `AGPL`, `LGPL`,
-> `BSL`, `SSPL`, or `RSAL`) requires explicit maintainer waiver **before** installation.
+> **License policy (locked 2026-12-30):** New dependencies across all non-mobile repositories
+> **MUST** use **`MIT`** or **`Apache-2.0`** with **zero non-MIT/Apache-2.0 waivers** so LinearBits
+> can ship commercial products without copyleft, source-available, or third-party notice friction.
+> Any `BSD-*`, `ISC`, `MPL-2.0`, `OpenLDAP`, `GPL`, `AGPL`, `LGPL`, `BSL`, `SSPL`, or `RSAL`
+> candidate is excluded (existing Postgres `pgvector` under `PostgreSQL` license remains bundled in
+> PG18).
 
 ### Approved MIT / Apache-2.0 targets
 
 | Concern | Target Library | SPDX License | Scope | Avoid / Do NOT Introduce |
 | --- | --- | --- | --- | --- |
-| Rich-text / block editor | **Tiptap / ProseMirror** (styled as block-editor UX) | `MIT` | `linear-bits` (`draft-editor`, `block-editor`, Admin `lesson-editor`) | `draft-js` (archived), `@editorjs/*`, BlockNote (`MPL-2.0` core / `GPL-3.0` XL) |
-| IdeaBoard freehand / hit-test / sketch | **`perfect-freehand` + `rbush` + `roughjs`** (keeping custom IdeaBoard model) | `MIT` | `linear-bits` (`interview/board`, `recording-tools`) | `tldraw` (commercial watermark license) |
-| PDF generation (Unicode / Arabic RTL / PDF/A-3) | **Typst** | `Apache-2.0` | `linear-job`, `linear-erp` | Hand-rolled ASCII/PDF byte writers, wkhtmltopdf |
-| Browser extension framework | **WXT** | `MIT` | `linear-job/browser`, `linear-browser-extension` | Custom regex bundlers, Plasmo forks |
-| Embedded OLAP / reporting | **DuckDB** | `MIT` | `linear-erp` (and optional analytics) | Heavy JVM/cluster OLAP until needed |
-| Node Postgres job queue | **`timgit/pg-boss`** | `MIT` | `linear-video` | JSON-file `ps`-polling queues |
-| E2E / browser testing | **`@playwright/test`** | `Apache-2.0` | `linear-bits/web`, extensions | Hand-rolled CDP pipe/WS test clients |
+| Rich-text / block editor | **Tiptap / ProseMirror** (`MIT`; **Wave 1B/1D done** in `linear-bits/web`: `LessonEditor` migrated from `@editorjs/*`, `@linearbits/draft-editor` / `draft-js` severed) | `MIT` | `linear-bits` (`LessonEditor`, `TiptapBlockEditor`, `block-editor`, retire `draft-editor`) | `draft-js` (archived), `@editorjs/*`, BlockNote (`MPL-2.0` / `GPL-3.0`) |
+| IdeaBoard freehand / hit-test / sketch | **`perfect-freehand` + `rbush` + `roughjs`** (`MIT`; **Wave 1A done**: `perfect-freehand` + `roughjs` wired in `IdeaBoard`) | `MIT` | `linear-bits` (`interview/board`, `recording-tools`) | `tldraw` (commercial watermark license) |
+| PDF generation (Unicode / Arabic RTL / PDF/A-3) | **Typst** *(CLI binary; Dockerfile/server rollout pending local binary install)* | `Apache-2.0` | `linear-job`, `linear-erp` | Hand-rolled ASCII/PDF byte writers, wkhtmltopdf |
+| Spreadsheets (`.xlsx` read/write) | **ExcelJS** *(Direct `MIT`; transitive npm tree includes `ISC`/`BSD-3-Clause`/`BlueOak-1.0.0` — deferred pending transitive waiver policy)* | `MIT` (direct) | `linear-erp/web`, `linear-bits/web` | Hand-rolled `jszip` XML hacks, `xuri/excelize/v2` (`BSD-3-Clause`) |
+| Browser extension framework | **WXT** *(Direct `MIT`; transitive npm tree includes `ISC`/`BSD-2/3-Clause` — deferred pending transitive waiver policy)* | `MIT` (direct) | `linear-job/browser`, `linear-browser-extension` | Custom regex bundlers, Plasmo forks |
+| Embedded OLAP / analytics | **DuckDB** (Python `linearml-erp`) + **DuckDB-Wasm** + **Polars** | `MIT` | `linear-erp`, `linear-bits/web`, `linear-courses` | Heavy JVM/cluster OLAP; keep `duckdb-go` CGO out of Go binaries |
+| Web & ERP charting | **Apache ECharts** (lazy chunk; *direct `Apache-2.0`, requires `zrender` `BSD-3-Clause` — deferred pending transitive waiver policy*) + optional **`uPlot`** | `Apache-2.0` / `MIT` | `linear-bits/web`, `linear-erp/web` | Hand-rolled SVG chart proliferation |
+| Static & catalog search | **Orama** (**Wave 1E done** in `linear-encyclopedia`: `@orama/orama` `3.1.18`, 0 transitive deps) | `Apache-2.0` | `linear-encyclopedia`, `linear-courses`, `linear-memory-language` | Naive `.includes()` search, Meilisearch (`OpenLDAP`), Typesense (`GPL-3.0`) |
+| Backend vector & full-text search | **PG18 `pgvector` HNSW + `tsvector` RRF** | `PostgreSQL` (PG18 bundled) | `linear-bits`, `linear-erp`, `linear-job` | Go-RAM `double precision[]` scans, ParadeDB (`AGPL-3.0`), VectorChord (`AGPL-3.0`/`ELv2`) |
+| Multi-replica RESP cache, Pub/Sub & sessions | **Microsoft Garnet** (Railway only; single-node fallback in `shop-install`) | `MIT` | `linear-bits`, `linear-erp`, `linear-private` | Valkey (`BSD-3-Clause`), Dragonfly (`BSL-1.1`) |
+| Go durable workflows & queues | **`dbos-inc/dbos-transact-golang`** | `MIT` | `linear-bits`, `linear-erp`, `linear-job` | `River` (`MPL-2.0`), `RabbitMQ` (`MPL-2.0`), `Restate` (`BSL-1.1`), `gue`/`watermill-sql` |
+| Node Postgres job queue | **`timgit/pg-boss`** | `MIT` | `linear-video`, `linear-job/browser` (`ai-apply-worker`) | JSON-file `ps`-polling queues |
+| E2E / browser & a11y testing | **`@playwright/test`** (`Apache-2.0`; **Wave 1C done**: `browser-smoke.mjs` unified onto Playwright Chromium CDP) + **IBM `accessibility-checker`** *(direct `Apache-2.0`, transitive `BSD-2/3-Clause`/`ISC`/`PSF-2.0` — deferred pending transitive waiver)* | `Apache-2.0` | `linear-bits/web`, `linear-job/browser`, `linear-browser-extension` | Hand-rolled CDP pipe/WS test clients, `@axe-core/playwright` (`MPL-2.0`) |
 | In-browser JS sandbox | **`quickjs-emscripten`** | `MIT` | `linear-bits/web` (`jsWorkerRunner.ts`) | `AsyncFunction` denylist (`'unsafe-eval'`) |
+| Server sandbox & pure-Go WASM rules | **`nsjail`** (Linux runner) + **`wazero`** (replacing CGO `zen-go`) | `Apache-2.0` | `linear-services/piston`, `linear-erp` | `Judge0` (`GPL-3.0`), un-cancellable CGO `zen-go` |
+| Continuous PG backups & file snapshots | **WAL-G** + **Kopia** | `Apache-2.0` | `linear-private`, `shop-install` | Unscheduled `pg_dump` tarballs, `Restic` (`BSD-2-Clause`) |
+| Observability & error tracking | **OpenTelemetry** + **VictoriaMetrics** + **VictoriaLogs** + **GlitchTip** | `Apache-2.0` / `MIT` | `linear-bits`, `linear-erp`, `linear-job`, `linear-private` | Grafana Loki (`AGPL-3.0-only`) |
+| Local shop HTTPS proxy | **Caddy** (`tls internal`) | `Apache-2.0` | `shop-install` | Plain HTTP `localhost`-only till restriction |
+| Document OCR, ML, TTS/STT, Video & WebRTC | **Docling** (`MIT`), **Instructor** (`MIT`), **ONNX Runtime** (`MIT`), **FastEmbed** (`Apache-2.0`), **LightGBM** (`MIT`), **Kokoro-82M** (`Apache-2.0`) / **Piper** (`MIT`), **`faster-whisper`** (`MIT`), **FFmpeg.wasm** (`MIT`), **Crawlee** (`Apache-2.0`), **LiveKit** (`Apache-2.0`) | `MIT` / `Apache-2.0` | `linear-bits/ml`, `linear-erp/ml`, `linear-video`, `linear-browser-extension`, `linear-job/browser`, `linear-bits` | Retired PyTorch/TensorFlow serving bloat |
 
-### Requested items held pending non-MIT/Apache-2.0 license waiver
+### Excluded non-MIT/Apache-2.0 alternatives (zero-waiver policy)
 
-| Candidate | Verified SPDX License | Why Held | Pure MIT / Apache-2.0 Alternative |
-| --- | --- | --- | --- |
-| **River (`riverqueue/river`)** | `MPL-2.0` (file-level weak copyleft; `riverui` also `MPL-2.0`) | Not `MIT` / `Apache-2.0` | **`dbos-inc/dbos-transact-golang` `v1.11.0`** (`MIT`, `pgx/v5 v5.13.0`, zero `lib/pq`/`zap`; note `gue/v6` pulls `lib/pq`+`zap`, `watermill-sql/v4` pulls `lib/pq`+`go-sql-driver/mysql`) |
-| **Valkey (`valkey-io/valkey`)** | `BSD-3-Clause` (permissive, non-copyleft) | Not literally `MIT` / `Apache-2.0` (commercial resale is allowed) | No direct `MIT`/`Apache-2.0` RESP drop-in with Valkey's maturity; waiver recommended |
-| **Meilisearch Community** | `MIT AND OpenLDAP` (LMDB crate `heed` uses permissive OpenLDAP; **EE is `BUSL-1.1`**) | Not purely `MIT`/`Apache-2.0`; exclude Enterprise Edition strictly | PG native `tsvector`/`pg_trgm` or **Orama** (`Apache-2.0`) / **MiniSearch** (`MIT`) |
-| **`@axe-core/playwright`** | `MPL-2.0` | Not `MIT` / `Apache-2.0` | Keep manual/custom WCAG assertions until waived |
-| **`xuri/excelize/v2`** | `BSD-3-Clause` (permissive, non-copyleft) | Not literally `MIT` / `Apache-2.0` | `exceljs` (`MIT`) on Node/web; waiver recommended for Go |
-| **`pgvector`** | `PostgreSQL` license (MIT/BSD-equivalent, already bundled in PG18) | Already enabled in `base/001_extensions_and_ledger.sql` | — |
+| Rejected Candidate | Verified SPDX License | Locked MIT / Apache-2.0 Choice |
+| --- | --- | --- |
+| **River (`riverqueue/river`)** | `MPL-2.0` | **`dbos-inc/dbos-transact-golang`** (`MIT`) |
+| **Valkey (`valkey-io/valkey`)** | `BSD-3-Clause` | **Microsoft Garnet** (`MIT`) |
+| **Meilisearch Community** / **ParadeDB** | `MIT AND OpenLDAP` / `AGPL-3.0` | **PG18 `pgvector` + `tsvector`** + **Orama** (`Apache-2.0`) |
+| **`@axe-core/playwright`** | `MPL-2.0` | **IBM `accessibility-checker`** (`Apache-2.0`) |
+| **`xuri/excelize/v2`** | `BSD-3-Clause` | **ExcelJS** (`MIT`) |
+| **PgBouncer** / **Restic** | `ISC` / `BSD-2-Clause` | Consolidated Go `pgx` pools / **WAL-G** + **Kopia** (`Apache-2.0`) |
 
 ## 9. New-Dependency Approval Checklist
 
