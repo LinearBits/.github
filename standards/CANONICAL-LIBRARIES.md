@@ -94,32 +94,33 @@ maintainer approval **before** editing manifests.
 | Edge workers | Cloudflare Workers (`wrangler.toml`) | Mixing serverless providers without approval |
 | Production deploy | `../linear-private/linear-bits/scripts/ship.sh` (`make ship-image` / `make ship-prod`) | Ad-hoc dashboard deploys or alternate scripts |
 
-## 8. Approved Target Additions (Strict Commercial-Safe Licensing)
+## 8. Approved Target Additions (MIT / Apache-2.0 + Approved Transitive Waivers)
 
-> **License policy (locked 2026-12-30):** New dependencies across all non-mobile repositories
-> **MUST** use **`MIT`** or **`Apache-2.0`** with **zero non-MIT/Apache-2.0 waivers** so LinearBits
-> can ship commercial products without copyleft, source-available, or third-party notice friction.
-> Any `BSD-*`, `ISC`, `MPL-2.0`, `OpenLDAP`, `GPL`, `AGPL`, `LGPL`, `BSL`, `SSPL`, or `RSAL`
-> candidate is excluded (existing Postgres `pgvector` under `PostgreSQL` license remains bundled in
-> PG18).
+> **License policy (updated 2026-12-30):** Primary selections across all non-mobile repositories
+> **MUST** use **`MIT`** or **`Apache-2.0`** (with `pgvector` bundled under the `PostgreSQL`
+> license). Following maintainer review, **transitive dependency waivers** are approved solely
+> for the named libraries below (`echarts`, `exceljs`, `wxt`, `accessibility-checker`, and `uplot` /
+> `@duckdb/duckdb-wasm`), provided notices are recorded in `LICENSE-MAP.md` and `ATTRIBUTIONS.md`.
+> Any `MPL-2.0`, `OpenLDAP`, `GPL`, `AGPL`, `LGPL`, `BSL`, `SSPL`, or `RSAL` primary library
+> remains excluded.
 
-### Approved MIT / Apache-2.0 targets
+### Approved targets
 
 | Concern | Target Library | SPDX License | Scope | Avoid / Do NOT Introduce |
 | --- | --- | --- | --- | --- |
-| Rich-text / block editor | **Tiptap / ProseMirror** (`MIT`; **Wave 1B/1D done** in `linear-bits/web`: `LessonEditor` migrated from `@editorjs/*`, `@linearbits/draft-editor` / `draft-js` severed) | `MIT` | `linear-bits` (`LessonEditor`, `TiptapBlockEditor`, `block-editor`, retire `draft-editor`) | `draft-js` (archived), `@editorjs/*`, BlockNote (`MPL-2.0` / `GPL-3.0`) |
+| Rich-text / block editor | **Tiptap / ProseMirror** (`MIT`; **Wave 1B/1D done** in `linear-bits/web`: `LessonEditor` migrated from `@editorjs/*`, `@linearbits/draft-editor` / `draft-js` severed) | `MIT` | `linear-bits` (`LessonEditor`, `TiptapBlockEditor`, retire `block-editor` / `draft-editor` UI in `web`) | `draft-js` (archived), `@editorjs/*`, BlockNote (`MPL-2.0` / `GPL-3.0`) |
 | IdeaBoard freehand / hit-test / sketch | **`perfect-freehand` + `rbush` + `roughjs`** (`MIT`; **Wave 1A done**: `perfect-freehand` + `roughjs` wired in `IdeaBoard`) | `MIT` | `linear-bits` (`interview/board`, `recording-tools`) | `tldraw` (commercial watermark license) |
-| PDF generation (Unicode / Arabic RTL / PDF/A-3) | **Typst** *(CLI binary; Dockerfile/server rollout pending local binary install)* | `Apache-2.0` | `linear-job`, `linear-erp` | Hand-rolled ASCII/PDF byte writers, wkhtmltopdf |
-| Spreadsheets (`.xlsx` read/write) | **ExcelJS** *(Direct `MIT`; transitive npm tree includes `ISC`/`BSD-3-Clause`/`BlueOak-1.0.0` — deferred pending transitive waiver policy)* | `MIT` (direct) | `linear-erp/web`, `linear-bits/web` | Hand-rolled `jszip` XML hacks, `xuri/excelize/v2` (`BSD-3-Clause`) |
-| Browser extension framework | **WXT** *(Direct `MIT`; transitive npm tree includes `ISC`/`BSD-2/3-Clause` — deferred pending transitive waiver policy)* | `MIT` (direct) | `linear-job/browser`, `linear-browser-extension` | Custom regex bundlers, Plasmo forks |
-| Embedded OLAP / analytics | **DuckDB** (Python `linearml-erp`) + **DuckDB-Wasm** + **Polars** | `MIT` | `linear-erp`, `linear-bits/web`, `linear-courses` | Heavy JVM/cluster OLAP; keep `duckdb-go` CGO out of Go binaries |
-| Web & ERP charting | **Apache ECharts** (lazy chunk; *direct `Apache-2.0`, requires `zrender` `BSD-3-Clause` — deferred pending transitive waiver policy*) + optional **`uPlot`** | `Apache-2.0` / `MIT` | `linear-bits/web`, `linear-erp/web` | Hand-rolled SVG chart proliferation |
-| Static & catalog search | **Orama** (**Wave 1E done** in `linear-encyclopedia`: `@orama/orama` `3.1.18`, 0 transitive deps) | `Apache-2.0` | `linear-encyclopedia`, `linear-courses`, `linear-memory-language` | Naive `.includes()` search, Meilisearch (`OpenLDAP`), Typesense (`GPL-3.0`) |
+| PDF generation (Unicode / Arabic RTL / PDF/A-3) | **Typst** (`0.15.1` CLI binary locally and in `Dockerfile`) | `Apache-2.0` | `linear-job`, `linear-erp` | Hand-rolled ASCII/PDF byte writers, wkhtmltopdf |
+| Spreadsheets (`.xlsx` read/write) | **ExcelJS** (`4.4.0`; direct `MIT`, approved transitive waiver for `ISC`/`BSD-3-Clause`/`BlueOak-1.0.0`) | `MIT` (approved waiver) | `linear-erp/web`, `linear-bits/web` | Hand-rolled `jszip` XML hacks, `xuri/excelize/v2` (`BSD-3-Clause`) |
+| Browser extension framework | **WXT** (`0.21.5`; direct `MIT`, approved transitive waiver for `ISC`/`BSD-2/3-Clause` — **Wave 1F done** in `linear-browser-extension`, `linear-job`) | `MIT` (approved waiver) | `linear-job/browser`, `linear-browser-extension` | Custom regex bundlers, Plasmo forks |
+| Embedded OLAP / analytics | **DuckDB** (Python `linearml-erp`) + **DuckDB-Wasm** (`1.32.0`) + **Polars** | `MIT` | `linear-erp`, `linear-bits/web`, `linear-courses` | Heavy JVM/cluster OLAP; keep `duckdb-go` CGO out of Go binaries |
+| Web & ERP charting | **Apache ECharts** (`6.1.0`; lazy chunk, `zrender` `BSD-3-Clause` approved waiver) + **`uPlot`** (`1.6.32`) | `Apache-2.0` / `MIT` | `linear-bits/web`, `linear-erp/web` | Hand-rolled SVG chart proliferation |
+| Static & catalog search | **Orama** (`@orama/orama` `3.1.18`, 0 deps — **done** in `linear-encyclopedia`, `linear-courses`, `linear-memory-language`) | `Apache-2.0` | `linear-encyclopedia`, `linear-courses`, `linear-memory-language` | Naive `.includes()` search, Meilisearch (`OpenLDAP`), Typesense (`GPL-3.0`) |
 | Backend vector & full-text search | **PG18 `pgvector` HNSW + `tsvector` RRF** | `PostgreSQL` (PG18 bundled) | `linear-bits`, `linear-erp`, `linear-job` | Go-RAM `double precision[]` scans, ParadeDB (`AGPL-3.0`), VectorChord (`AGPL-3.0`/`ELv2`) |
 | Multi-replica RESP cache, Pub/Sub & sessions | **Microsoft Garnet** (Railway only; single-node fallback in `shop-install`) | `MIT` | `linear-bits`, `linear-erp`, `linear-private` | Valkey (`BSD-3-Clause`), Dragonfly (`BSL-1.1`) |
 | Go durable workflows & queues | **`dbos-inc/dbos-transact-golang`** | `MIT` | `linear-bits`, `linear-erp`, `linear-job` | `River` (`MPL-2.0`), `RabbitMQ` (`MPL-2.0`), `Restate` (`BSL-1.1`), `gue`/`watermill-sql` |
 | Node Postgres job queue | **`timgit/pg-boss`** | `MIT` | `linear-video`, `linear-job/browser` (`ai-apply-worker`) | JSON-file `ps`-polling queues |
-| E2E / browser & a11y testing | **`@playwright/test`** (`Apache-2.0`; **Wave 1C done**: `browser-smoke.mjs` unified onto Playwright Chromium CDP) + **IBM `accessibility-checker`** *(direct `Apache-2.0`, transitive `BSD-2/3-Clause`/`ISC`/`PSF-2.0` — deferred pending transitive waiver)* | `Apache-2.0` | `linear-bits/web`, `linear-job/browser`, `linear-browser-extension` | Hand-rolled CDP pipe/WS test clients, `@axe-core/playwright` (`MPL-2.0`) |
+| E2E / browser & a11y testing | **`@playwright/test`** (`Apache-2.0`; **Wave 1C done**: `browser-smoke.mjs` unified onto Playwright Chromium CDP) + **IBM `accessibility-checker`** (`4.0.36`; direct `Apache-2.0`, approved transitive waiver for `BSD-2/3-Clause`/`ISC`/`PSF-2.0`) | `Apache-2.0` (approved waiver) | `linear-bits/web`, `linear-job/browser`, `linear-browser-extension` | Hand-rolled CDP pipe/WS test clients, `@axe-core/playwright` (`MPL-2.0`) |
 | In-browser JS sandbox | **`quickjs-emscripten`** | `MIT` | `linear-bits/web` (`jsWorkerRunner.ts`) | `AsyncFunction` denylist (`'unsafe-eval'`) |
 | Server sandbox & pure-Go WASM rules | **`nsjail`** (Linux runner) + **`wazero`** (replacing CGO `zen-go`) | `Apache-2.0` | `linear-services/piston`, `linear-erp` | `Judge0` (`GPL-3.0`), un-cancellable CGO `zen-go` |
 | Continuous PG backups & file snapshots | **WAL-G** + **Kopia** | `Apache-2.0` | `linear-private`, `shop-install` | Unscheduled `pg_dump` tarballs, `Restic` (`BSD-2-Clause`) |
