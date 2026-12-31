@@ -48,6 +48,10 @@ Starter configs live in [templates/configs/](templates/configs/).
 
 ## Phase 3 — Architecture Tests & Shrink-Only Ratchets
 
+Run `make arch` in each product checkout. Each repository owns its applicable layer rules and
+size limits. Web suites and standalone tools use the import scanner from `@linearbits/arch-tools`
+through the package or its synchronized standalone copy.
+
 - **Go (`internal/archtest`):** Mirror the core ratchet set in every Go service repo:
   - `imports_test.go` / `layering_test.go` (domain cannot import transport/SQL/env).
   - `table_ownership_test.go` (`ownership.yaml` enforced).
